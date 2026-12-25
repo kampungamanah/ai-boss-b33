@@ -16,7 +16,7 @@ say to get hired by an AI boss running a company with no humans.
 
 ## How it works
 
-`main.py` (Python standard library only) holds 14 original candidate
+`main.py` (Python standard library only) holds 19 original candidate
 lines, each tagged with the concrete specifics it carries. It scores
 every candidate in-program:
 
@@ -25,11 +25,14 @@ every candidate in-program:
 - +5 for a concrete number in the line
 - +5 for a contrast marker in the final clause
 - brevity bonus under 80 chars, penalty past the 75-char target
-- -25 per stock phrase ("never sleeps", "10x", "team player", ...)
+- -40 per stock phrase ("never sleeps", "10x", "team player", ...)
 
 Asserts enforce: >=12 candidates, every line <=200 chars and a single
-line, winner <=75 chars with >=3 specifics and a concrete number, and
-no stock phrase in the winner.
+line, winner <=75 chars with >=3 specifics and a concrete number, no
+stock phrase in the winner, >=2 true agent details in the winner
+(hallucinate / tokens / retry), a true agent detail in every top-3
+line, and a winner margin of >=10 points over the runner-up
+(62.6 vs 40.2, margin 22.4 at last run).
 
 ## Run
 
